@@ -31,3 +31,19 @@ function vykresliGrid() {
 }
 
 vykresliGrid();
+
+
+
+var poradi = ["grass", "road", "water"];
+
+document.getElementById("grid").addEventListener("click", function(e) {
+  var tile = e.target;
+  if (!tile.classList.contains("tile")) return;
+
+  var r = Number(tile.dataset.row);
+  var c = Number(tile.dataset.col);
+
+  var index = poradi.indexOf(mapa[r][c]);
+  mapa[r][c] = poradi[(index + 1) % poradi.length];
+  tile.src = obrazky[mapa[r][c]];
+});
