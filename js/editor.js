@@ -11,7 +11,8 @@ for (var r = 0; r < VELIKOST; r++) {
 var obrazky = {
   grass: "assets/grass.png",
   road:  "assets/road.png",
-  water: "assets/water.png"
+  water: "assets/water.png",
+  mayushii : "assets/mayushii.png"
 };
 
 function vykresliGrid() {
@@ -34,7 +35,7 @@ vykresliGrid();
 
 
 
-var poradi = ["grass", "road", "water"];
+var poradi = ["grass", "road", "water", "mayushii"];
 
 document.getElementById("grid").addEventListener("click", function(e) {
   var tile = e.target;
