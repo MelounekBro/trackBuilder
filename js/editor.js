@@ -48,3 +48,44 @@ document.getElementById("grid").addEventListener("click", function(e) {
   mapa[r][c] = poradi[(index + 1) % poradi.length];
   tile.src = obrazky[mapa[r][c]];
 });
+
+document.getElementById("btnUlozit").addEventListener("click", function() {
+  var nazev = document.getElementById("nazevMapy").value.trim();
+  if (!nazev) { alert("Zadej název mapy"); return; }
+  var mapy = JSON.parse(localStorage.getItem("mapy") || "{}");
+  mapy[nazev] = mapa;
+  localStorage.setItem("mapy", JSON.stringify(mapy));
+  alert("Uloženo!");
+});
+
+document.getElementById("btnNacist").addEventListener("click", function() {
+  var mapy = JSON.parse(localStorage.getItem("mapy") || "{}");
+  var nazvy = Object.keys(mapy);
+  if (!nazvy.length) { alert("Žádné uložené mapy"); return; }
+  var nazev = prompt("Dostupné mapy:\n" + nazvy.join(", "));
+  if (!nazev || !mapy[nazev]) { alert("Mapa nenalezena"); return; }
+  mapa = mapy[nazev];
+  vykresliGrid();
+});
+
+document.getElementById("btnExport").addEventListener("click", function() {
+  var nazev = document.getElementById("nazevMapy").value.trim() || "mapa";
+  var blob = new Blob([JSON.stringify({ nazev: nazev, mapa: mapa })], { type: "application/json" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = nazev + ".json";
+  a.click();
+});
+
+document.getElementById("btnImport").addEventListener("change", function(e) {
+  var soubor = e.target.files[0];
+  if (!soubor) return;
+  var reader = new FileReader();
+  reader.onload = function(e) {
+    var parsed = JSON.parse(e.target.result);
+    mapa = parsed.mapa;
+    document.getElementById("nazevMapy").value = parsed.nazev;
+    vykresliGrid();
+  };
+  reader.readAsText(soubor);
+});
